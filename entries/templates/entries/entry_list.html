@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>My Entries</h2>
+
+<div>
+{% if entry_list %}
+    {% for entry in entry_list %}
+        <ul>
+            <li>
+                <a href="{% url "entries:entry" entry.id %}">{{ entry.date }}</a> created on {{ entry.created }}
+            </li>
+        </ul>
+    {% endfor %}
+{% else %}
+    <p>There are no diary entries in the database.</p>
+{% endif %}
+</div>
+
+{% endblock %}

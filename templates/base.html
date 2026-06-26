@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Diary with Django</title>
+    <link rel="stylesheet" href={% static "main.css" %} type="text/css"/>
+    <link rel="stylesheet" href={% static "entries.css" %} type="text/css"/>
+    <link rel="icon" type="image/png" href={% static "agendas_Freepik.png" %}>
+</head>
+
+<body>
+    <header>
+        <img src={% static "agendas_Freepik.png" %} height="32px"/>
+        My Diary with Django
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="{% url "main:home" %}">
+                Home
+            </a></li>
+            <li><a href="{% url "entries:add-entry" %}">
+                Make an Entry
+            </a></li>
+            <li><a href="{% url "entries:index" %}">
+                Index
+            </a></li>
+            <li><a href="{% url "main:about" %}">
+                About
+            </a></li>
+            <li><a href="{% url "admin:index" %}" style="background-color: rgb(117, 133, 117); color: white">
+                Admin
+            </a></li>
+        </ul>
+    </nav>
+    
+    {% block content %}
+    {% endblock %}
+
+    <footer>
+        (c) JeMaNd_r, 2026
+    </footer>
+</body>
+</html>

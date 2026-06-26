@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>New Entry</h2>
+
+<p>Hey there! <strong>What's up?</strong> And how was your day?
+<form method="post" action="{% url 'entries:add-entry'%}" style="padding: 0 16px">{% csrf_token %}
+    <label for="user">Entry written by </label> 
+    <input type="text" name="user" default="Anonymous" value="Anonymous" class="user-field"> 
+    on 
+    <input type="date" name="date" value="{{today|date:"Y-m-d" }}" class="date-field"/>
+    <br> 
+    <br>
+    <textarea wrap="soft" name="text" class="text-field" placeholder="Start your entry now..."></textarea>
+    {{ form.text.errors }}
+    <!-- <input type="submit" value="Save"/> -->
+    <br> 
+    <br> 
+    <input type="submit" name="do" value="Submit to Diary" class="submit-button"/>
+    <!-- <input type="button" class="submit-button" 
+        onclick="location.href='main:home'; return false;" 
+        value="Escape"/> -->
+</form>
+
+</p>
+<p>See all entries in <a href="{% url 'entries:index' %}">Index</a></p>
+    
+{% endblock %}

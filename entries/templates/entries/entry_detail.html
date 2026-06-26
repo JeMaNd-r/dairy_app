@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>My Entries</h2>
+<p>Entry for <strong>{{ entry.date }}</strong> created on {{ entry.created }} by {{ entry.user }}:</p>
+<p style="color: #555555;">{{ entry.text }}</p>
+<br>
+<p>
+    Go back to all entries: <a href="{% url 'entries:index' %}">Index</a>
+</p>
+
+{% endblock %}
